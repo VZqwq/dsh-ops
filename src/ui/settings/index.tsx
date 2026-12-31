@@ -12,6 +12,7 @@ import { WizardCard } from './wizard.js'
 import type { PluginInstaller } from './detail.js'
 import type { SettingsProps } from './forms.js'
 import { ROW_ID } from './row-schema.js'
+import { registerOpsToolviews } from './toolview.js'
 
 /** The slice of the host's remote gateway this half needs. */
 interface RemoteHost {
@@ -155,4 +156,5 @@ export async function apply(ctx: Context): Promise<void> {
     yield ctx.slots.register({ name: 'plugins.detail.section', id: 'dsh-ops.wizard', order: 60, locale: 'dshOps' },
       Wizard)
   })
+  registerOpsToolviews(ctx as unknown as Parameters<typeof registerOpsToolviews>[0])
 }
